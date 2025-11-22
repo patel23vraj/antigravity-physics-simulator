@@ -1,0 +1,36 @@
+simulation:
+  integrator: "verlet"  # euler, rk4, verlet, leapfrog, adaptive
+  dt: 0.01              # timestep (seconds)
+  max_steps: 100000     # maximum iterations
+  gravity_mode: "newtonian"  # newtonian, negative_mass, modified, relativistic
+
+physics:
+  G: 6.67430e-11        # Gravitational constant
+  c: 299792458          # Speed of light (m/s)
+  softening: 0.0        # Softening length (prevent singularities)
+
+visualization:
+  width: 1200
+  height: 800
+  fps: 60
+  trail_length: 100     # Number of points in trail
+  show_grid: true
+  show_axes: true
+  background_color: [0, 0, 0]
+
+  body_style:
+    size_scale: 1.0
+    positive_mass_color: [0, 100, 255]
+    negative_mass_color: [255, 50, 50]
+    outline_color: [255, 255, 255]
+
+  vector_style:
+    velocity_color: [0, 255, 0]
+    force_color: [255, 255, 0]
+    vector_scale: 10.0
+
+output:
+  save_directory: "data/outputs"
+  save_interval: 100    # Save state every N steps
+  animation_format: "gif"  # gif, mp4
+  plot_dpi: 150
